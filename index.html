@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-light">
+    <main class="container py-5">
+        <section class="text-center mb-5">
+            <h1 class="fw-bold"> solicitudes de mantenimiento de las instalaciones de una institución.</h1>
+            <p class="text-muted">Mantenimiento</p>
+        </section>
+    </main>
+
+    <section class="card shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">mantenimiento</h2>
+        </div>
+                      <!-- formulario -->
+
+        <div class="card-body">
+            <form id="formMantenimiento" class="row g-3"> <input type="hidden" id="idMantenimiento">
+                <div class="col-md-4"> <label for="txtArea" class="form-label">area</label> <input type="text"
+                        class="form-control" id="txtArea" placeholder="Ejemplo: sala de maestros "> </div>
+                <div class="col-md-4"> <label for="txtDescripcion" class="form-label">descripcion</label> <input type="text"
+                        class="form-control" id="txtDescripcion" placeholder="computadora dañada"> </div>
+                 <div class="col-md-4"> <label for="txtfechaSolicitud" class="form-label">fecha Solicitud</label> <input type="text"
+                            class="form-control" id="txtfechaSolicitud" placeholder="10/02/25"> </div>
+               
+                        
+                <div class="col-12 col-md-3">
+
+                   <!-- formulario desplegable Prioridad  --> 
+                    <select id="Prioridad" class="form-select">
+                        <option value="" selected disabled hidden>Prioridad</option>
+                        <option value="bueno">Baja</option>
+                        <option value="malo">Media</option>
+                        <option value="premium">Alta</option>
+                    </select>
+                </div>
+                <div class="col-12"> <button id="btnGuardar" type="submit" class="btn btn-success"> Guardar el Servicio
+                    </button> <button id="btnCancelar" type="button" class="btn btn-secondary d-none"> Cancelar
+                    </button> </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h2 class="h5 mb-0"> lista Mantenimiento</h2>
+        </div>
+        <div class="card-body">
+            <div id="mensaje" class="alert d-none" role="alert"></div>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>area</th>
+                            <th>descripcion</th>
+                            <th>fechaSolicitud</th>
+                            <th>prioridad</th>
+                            <th>acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaMantenimiento"> <!-- Aqui se cargaran las personas desde JavaScript --> </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <!-- Archivo principal JS usando modulos -->
+    <script type="module" src="js/controllers/indexController.js"></script>
+</body>
+
+</html>
